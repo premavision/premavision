@@ -80,6 +80,15 @@ const HOMES = [
   }
 ];
 
+/* Label positions over handover-ladder.webp, in percent of the image. */
+const LADDER_LABELS: [string, number, number, boolean][] = [
+  ['1 · With us', 23, 26, false],
+  ['2 · Split', 51, 15, false],
+  ['3 · Yours', 82, 6, true],
+  ['From scratch', 15, 64, false],
+  ['Migration', 30, 79, false]
+];
+
 const ENTRIES = [
   ['From scratch', 'Nothing set up yet. We build it, with the domain and cloud account in your name from day one.'],
   ['Migration', 'It already runs somewhere: an old host, a past contractor, someone else\'s account. We inventory it, back it up, move it where you need it, and keep the old one running until the new one has proved itself.']
@@ -167,14 +176,26 @@ export default function ClaudeAtWork() {
         title="Start with us, take it over when you are ready"
         lead="Your data and accounts are always yours. The code, skills and infrastructure move to you step by step, at the pace your team can carry them."
       >
-        <img
-          {...responsive('handover-ladder')}
-          sizes="(min-width: 1024px) 1100px, 100vw"
-          alt="Three platforms from left to right: a system inside our building, then split across a bridge, then entirely inside the client's building"
-          loading="lazy"
-          decoding="async"
-          className="mt-10 w-full rounded-2xl"
-        />
+        <div className="relative mt-10">
+          <img
+            {...responsive('handover-ladder')}
+            sizes="(min-width: 1024px) 1100px, 100vw"
+            alt="Three platforms from left to right: a system inside our building, then split across a bridge, then entirely inside the client's building"
+            loading="lazy"
+            decoding="async"
+            className="w-full rounded-2xl"
+          />
+          {LADDER_LABELS.map(([t, x, y, accent]) => (
+            <span
+              key={t}
+              aria-hidden="true"
+              style={{ left: `${x}%`, top: `${y}%` }}
+              className={`absolute -translate-x-1/2 whitespace-nowrap rounded-full border bg-ink/80 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] sm:px-3 sm:py-1 sm:text-[12px] ${accent ? 'border-sun/60 text-sun' : 'border-ice/40 text-ice'}`}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {HOMES.map((h, i) => (
             <div key={h.name} className={`glass rounded-2xl border p-6 ${h.tone}`}>
