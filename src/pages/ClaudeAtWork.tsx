@@ -2,7 +2,7 @@ import { ArrowLink, ButtonLink, Faq, PackageCard, Section, type Package, type QA
 import { PageHero } from './shared';
 
 /* DRAFT (14.12.2026): not in NAV and not linked from other pages yet.
- * Prices mirror learn.premavision.net (cohort, done-for-you, support, 1:1).
+ * Prices: English ladder step 1 from runlab docs/07-pricing.md (founding prices, raised by proof, not by date).
  * Team-wide setup stays on /ai-operations/ ("Your team's AI, set up properly"). */
 
 const LEARN_URL = 'https://learn.premavision.net/';
@@ -18,7 +18,7 @@ export const CLAUDE_PACKAGES: Package[] = [
   {
     name: 'Cohort: your first pipeline',
     time: '4 weeks, up to 10 people',
-    price: '$290',
+    price: '$390, founding cohort; $790 after',
     highlight: true,
     body: 'You bring one real task from your work and take it from a first run to a routine that runs on its own. Step-by-step lessons, a group call every week, a chat for questions every day, and a personal review of your pipeline.',
     includes: ['Projects, skills and connectors set up in your own account', 'You keep everything when the cohort ends']
@@ -26,21 +26,21 @@ export const CLAUDE_PACKAGES: Package[] = [
   {
     name: 'Done for you',
     time: '1 to 2 weeks',
-    price: 'from $700',
+    price: 'from $900, founding; $1,500 after',
     body: 'A 20-minute diagnosis, then we set Claude up for one task of yours: a project with your instructions, skills, and connectors to your mail, documents or CRM. Three calls so you can change it yourself.',
     includes: ['Built in your account, not ours', 'Written notes on what was set up and why']
   },
   {
     name: 'Ongoing support',
     time: 'Monthly',
-    price: '$200 / month',
+    price: '$300 a month, founding; $400 after',
     body: 'A private chat with an answer within one business day, a call once a month, and one new automation or change every month.',
     includes: ['Cancel any month', 'For one person; teams see AI in your operations']
   },
   {
     name: 'One hour on your task',
     time: '60 minutes',
-    price: '$70',
+    price: '$100, founding; $150 after',
     body: 'A call on one task: we look at what you do today and leave you with a working setup or a clear next step.',
     includes: ['Screen sharing, your account', 'Notes afterwards']
   }
@@ -110,7 +110,7 @@ export default function ClaudeAtWork() {
         id="packages"
         eyebrow="Packages"
         title="Learn it, have it built, or both"
-        lead="Each package can be taken on its own. Everything is set up in your Claude account and stays there."
+        lead="Founding prices while we collect the first reviews and case studies. The next price is shown next to each, so nothing jumps without warning. If you buy now, you keep your price when you come back."
       >
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {CLAUDE_PACKAGES.map((p) => (

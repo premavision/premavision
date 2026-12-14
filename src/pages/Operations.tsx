@@ -180,6 +180,9 @@ export default function Operations() {
         <div className="mt-4">
           <ArrowLink to="/retainers/">After launch: AI oversight from $900 a month</ArrowLink>
         </div>
+        <div className="mt-3">
+          <ArrowLink to="/ai-at-work/">Just for yourself? Claude at work, from $100</ArrowLink>
+        </div>
       </Section>
 
       <Section

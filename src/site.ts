@@ -100,7 +100,7 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.8,
     title: 'Claude at work: a 4-week cohort, setup and support · Prema Vision',
     description:
-      'Learn to set up Claude for your own work in a 4-week cohort, or have us set it up for one task: projects, skills and connectors in your account. From $70 an hour; cohort $290.'
+      'Learn to set up Claude for your own work in a 4-week cohort, or have us set it up for one task: projects, skills and connectors in your account. Founding prices: from $100 an hour, cohort $390.'
   },
   {
     path: '/services/',
