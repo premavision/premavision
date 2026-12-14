@@ -1,4 +1,4 @@
-import { ArrowLink, ButtonLink, Faq, PackageCard, Section, type Package, type QA } from '../components';
+import { ArrowLink, ButtonLink, Faq, PackageCard, Section, responsive, type Package, type QA } from '../components';
 import { PageHero } from './shared';
 
 /* DRAFT (14.12.2026): not in NAV and not linked from other pages yet.
@@ -44,6 +44,45 @@ export const CLAUDE_PACKAGES: Package[] = [
     body: 'A call on one task: we look at what you do today and leave you with a working setup or a clear next step.',
     includes: ['Screen sharing, your account', 'Notes afterwards']
   }
+];
+
+/* Where the work lives: runlab docs/08-ownership.md (A ours, B split, C yours). */
+const HOMES = [
+  {
+    name: 'With us',
+    when: 'Start here if you have no engineers',
+    tone: 'border-sky/40',
+    rows: [
+      ['Code and skills', 'Our GitHub organization'],
+      ['Infrastructure', 'Our cloud account, billed at cost'],
+      ['Support', 'Full, on a monthly plan']
+    ]
+  },
+  {
+    name: 'Split',
+    when: 'When someone on your side reads the code',
+    tone: 'border-ice/40',
+    rows: [
+      ['Code', 'Your organization'],
+      ['Skills and routines', 'Ours, shared with you'],
+      ['Infrastructure', 'Your cloud, we run it']
+    ]
+  },
+  {
+    name: 'Yours',
+    when: 'When you fix things without us',
+    tone: 'border-sun/50',
+    rows: [
+      ['Code and skills', 'Your organization'],
+      ['Infrastructure', 'Your cloud, your admin'],
+      ['Support', 'On request']
+    ]
+  }
+];
+
+const ENTRIES = [
+  ['From scratch', 'Nothing set up yet. We build it, with the domain and cloud account in your name from day one.'],
+  ['Migration', 'It already runs somewhere: an old host, a past contractor, someone else\'s account. We inventory it, back it up, move it where you need it, and keep the old one running until the new one has proved itself.']
 ];
 
 const FAQ: QA[] = [
@@ -119,6 +158,50 @@ export default function ClaudeAtWork() {
         </div>
         <div className="mt-8">
           <ArrowLink to="/ai-operations/#packages">For a whole team: your team's AI, set up properly</ArrowLink>
+        </div>
+      </Section>
+
+      <Section
+        id="where-it-lives"
+        eyebrow="Where your work lives"
+        title="Start with us, take it over when you are ready"
+        lead="Your data and accounts are always yours. The code, skills and infrastructure move to you step by step, at the pace your team can carry them."
+      >
+        <img
+          {...responsive('handover-ladder')}
+          sizes="(min-width: 1024px) 1100px, 100vw"
+          alt="Three platforms from left to right: a system inside our building, then split across a bridge, then entirely inside the client's building"
+          loading="lazy"
+          decoding="async"
+          className="mt-10 w-full rounded-2xl"
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {HOMES.map((h, i) => (
+            <div key={h.name} className={`glass rounded-2xl border p-6 ${h.tone}`}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ice/80">Step {i + 1}</p>
+              <h3 className="mt-2 text-xl font-semibold text-white">{h.name}</h3>
+              <p className="mt-1 text-[14px] text-slate-400">{h.when}</p>
+              <dl className="mt-5 space-y-3">
+                {h.rows.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-[13px] text-slate-400">{k}</dt>
+                    <dd className="text-[15px] text-white">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {ENTRIES.map(([t, b]) => (
+            <div key={t} className="glass rounded-2xl p-6">
+              <h3 className="text-[17px] font-semibold text-white">{t}</h3>
+              <p className="mt-2 text-[15px] leading-6 text-slate-300">{b}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8">
+          <ArrowLink to="/engineering/">Infrastructure and migrations in depth</ArrowLink>
         </div>
       </Section>
 
