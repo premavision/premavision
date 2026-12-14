@@ -140,7 +140,21 @@ export default function Home() {
             </div>
           </article>
         </div>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article className="glass group flex flex-col overflow-hidden rounded-2xl p-7 sm:p-9">
+            <CardArt name="handover-ladder" position="70% 50%" />
+            <div>
+              <h3 className="text-xl font-semibold text-white">Claude at work</h3>
+              <p className="mt-2 text-[15px] leading-6 text-slate-300">
+                Learn to set Claude up on your own tasks in a 4-week cohort, or we set it up for you and support it
+                monthly. Founding prices from $100.
+              </p>
+              <div className="mt-5 flex flex-col gap-2">
+                <ArrowLink to="/ai-at-work/">Setup and support</ArrowLink>
+                <ArrowLink to="https://learn.premavision.net/">Cohort and lessons</ArrowLink>
+              </div>
+            </div>
+          </article>
           <Link to="/ai-operations/" className="glass group flex flex-col overflow-hidden rounded-2xl p-7 sm:p-9">
             <CardArt name="ops-pipeline" position="80% 50%" />
             <div>

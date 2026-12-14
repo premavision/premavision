@@ -1,7 +1,7 @@
 import { ArrowLink, ButtonLink, Faq, PackageCard, Section, responsive, type Package, type QA } from '../components';
 import { PageHero } from './shared';
 
-/* DRAFT (14.12.2026): not in NAV and not linked from other pages yet.
+/* Claude at work (live 14.12.2026), in the main menu and on the home page.
  * Prices: English ladder step 1 from runlab docs/07-pricing.md (founding prices, raised by proof, not by date).
  * Team-wide setup stays on /ai-operations/ ("Your team's AI, set up properly"). */
 

@@ -223,6 +223,8 @@ export const NAV = [
   { label: 'Services', path: '/services/' },
   { label: 'Mobile + AI', path: '/mobile/' },
   { label: 'AI interviews', path: '/ai-interviews/' },
+  { label: 'Claude at work', path: '/ai-at-work/' },
+  { label: 'Learn', path: 'https://learn.premavision.net/' },
   { label: 'Work', path: '/work/' },
   { label: 'Notes', path: '/notes/' },
   { label: 'About', path: '/about/' }

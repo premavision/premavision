@@ -487,7 +487,7 @@ export function Header() {
           aria-label="Main"
           className="flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto border-t border-white/[0.07] bg-[#050B24] px-4 pb-8 pt-2 lg:hidden"
         >
-          {[...NAV, { label: 'Claude at work', path: '/ai-at-work/' }, { label: 'Retainers', path: '/retainers/' }].map((n) => (
+          {[...NAV, { label: 'Retainers', path: '/retainers/' }].map((n) => (
             <Link
               key={n.path}
               to={n.path}
@@ -530,7 +530,7 @@ export function Footer() {
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 text-[15px] md:grid-cols-1 md:gap-y-2.5">
-            {[...NAV, { label: 'Claude at work', path: '/ai-at-work/' }, { label: 'Cohort and lessons', path: 'https://learn.premavision.net/' }, { label: 'Retainers', path: '/retainers/' }, { label: 'How we work together', path: '/how-we-work/' }, { label: 'Contact', path: '/contact/' }].map((n) => (
+            {[...NAV, { label: 'Retainers', path: '/retainers/' }, { label: 'How we work together', path: '/how-we-work/' }, { label: 'Contact', path: '/contact/' }].map((n) => (
               <Link key={n.path} to={n.path} className="py-2 text-slate-400 hover:text-white md:py-0">
                 {n.label}
               </Link>
