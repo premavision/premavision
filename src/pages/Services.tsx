@@ -68,6 +68,17 @@ export default function Services() {
             );
           })}
         </div>
+        <Link to="/ai-at-work/" className="glass group mt-6 flex flex-col overflow-hidden rounded-2xl p-7 sm:p-9 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sun">For one person, not a whole team</p>
+            <h2 className="mt-3 text-2xl font-semibold text-white group-hover:text-ice">Claude at work: learn it, or have it set up</h2>
+            <p className="mt-3 text-[16px] leading-7 text-slate-300">
+              A 4-week cohort on one real task of yours, a setup done for you in your own account, an hour on your task,
+              or monthly support. Lessons and sign-up live on learn.premavision.net.
+            </p>
+          </div>
+          <p className="mt-6 shrink-0 text-[15px] font-semibold text-sun md:mt-0">from $100 · founding prices</p>
+        </Link>
         <Link to="/retainers/" className="glass-sun group relative mt-6 block overflow-hidden rounded-2xl p-7 sm:p-9">
           <img
             src="/img/process-track-960.webp"

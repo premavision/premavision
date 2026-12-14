@@ -49,6 +49,7 @@ const load = {
   engineering: fresh(() => import('./pages/Engineering')),
   services: fresh(() => import('./pages/Services')),
   retainers: fresh(() => import('./pages/Retainers')),
+  claude: fresh(() => import('./pages/ClaudeAtWork')),
   legal: fresh(() => import('./pages/Legal')),
   local: fresh(() => import('./local/LocalPages'))
 };
@@ -66,6 +67,7 @@ const Operations = lazy(load.operations);
 const Engineering = lazy(load.engineering);
 const Services = lazy(load.services);
 const Retainers = lazy(load.retainers);
+const ClaudeAtWork = lazy(load.claude);
 const HowWeWork = lazy(() => load.legal().then((m) => ({ default: m.HowWeWork })));
 const Privacy = lazy(() => load.legal().then((m) => ({ default: m.Privacy })));
 const LocalCheck = lazy(() => load.local().then((m) => ({ default: m.LocalCheck })));
@@ -87,6 +89,7 @@ const CHUNK: Record<string, Chunk> = {
   '/engineering/': 'engineering',
   '/services/': 'services',
   '/retainers/': 'retainers',
+  '/ai-at-work/': 'claude',
   '/how-we-work/': 'legal',
   '/privacy/': 'legal'
 };
@@ -105,6 +108,7 @@ export const PAGE_SOURCE: Record<Chunk, string> = {
   engineering: 'src/pages/Engineering.tsx',
   services: 'src/pages/Services.tsx',
   retainers: 'src/pages/Retainers.tsx',
+  claude: 'src/pages/ClaudeAtWork.tsx',
   legal: 'src/pages/Legal.tsx',
   local: 'src/local/LocalPages.tsx'
 };
@@ -169,6 +173,8 @@ function Page({ path }: { path: string }) {
       return <Services />;
     case '/retainers/':
       return <Retainers />;
+    case '/ai-at-work/':
+      return <ClaudeAtWork />;
     case '/how-we-work/':
       return <HowWeWork />;
     case '/privacy/':
