@@ -95,6 +95,14 @@ export const MAIN_ROUTES: RouteMeta[] = [
       'From day one, not only after launch: we monitor your AI and systems, alert you, and send weekly and monthly reports. AI oversight from $900 a month, add-ons and care plans.'
   },
   {
+    path: '/ai-at-work/',
+    kind: 'main',
+    priority: 0.8,
+    title: 'Claude at work: a 4-week cohort, setup and support · Prema Vision',
+    description:
+      'Learn to set up Claude for your own work in a 4-week cohort, or have us set it up for one task: projects, skills and connectors in your account. From $70 an hour; cohort $290.'
+  },
+  {
     path: '/services/',
     kind: 'main',
     priority: 0.9,
