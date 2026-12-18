@@ -207,7 +207,7 @@ function LocalPage({ path }: { path: string }) {
 function syncHead(path: string) {
   const route = [...MAIN_ROUTES, ...LOCAL_ROUTES].find((r) => r.path === path);
   const note = NOTES.find((n) => `/notes/${n.slug}/` === path);
-  const title = route?.title ?? (note ? `${note.title} · Prema Vision` : 'Not found · Prema Vision');
+  const title = route?.title ?? (note ? `${note.seoTitle ?? note.title} · Prema Vision` : 'Not found · Prema Vision');
   const description = route?.description ?? note?.description ?? '';
   document.title = title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', description);

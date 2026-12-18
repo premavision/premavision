@@ -50,9 +50,9 @@ export const MAIN_ROUTES: RouteMeta[] = [
     path: '/',
     kind: 'main',
     priority: 1,
-    title: 'Prema Vision · AI systems for companies, built and taken to production',
+    title: 'Prema Vision · AI systems built and taken to production',
     description:
-      'Prema Vision designs and builds AI systems for companies: AI inside your iPhone and Apple Watch apps, AI interviews your experts run, AI in your operations, and retainers that keep a person on it. Fixed price.'
+      'Prema Vision builds AI systems for companies: AI in iPhone and Apple Watch apps, AI interviews your experts run, AI in operations, and care after launch.'
   },
   {
     path: '/mobile/',
@@ -60,7 +60,7 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.9,
     title: 'Mobile apps with AI under the hood · Prema Vision',
     description:
-      "Apple's on-device model, Siri and App Intents, Apple Watch apps and MCP connectors for iOS apps, or a new iPhone and Watch app from zero. Fixed-price packages from $2,400."
+      "Apple's on-device model, Siri and App Intents, Apple Watch apps and MCP connectors, or a new iPhone and Watch app from zero. Fixed price from $2,400."
   },
   {
     path: '/ai-interviews/',
@@ -68,15 +68,15 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.9,
     title: 'AI interviews and expert systems · Prema Vision',
     description:
-      'AI interviewers that ask what your experts would ask and record the answers as structured requirements, with a back office your experts edit, test and publish without a developer.'
+      'AI interviewers that ask what your experts would ask and record answers as structured requirements. Your experts edit and publish them without a developer.'
   },
   {
     path: '/ai-operations/',
     kind: 'main',
     priority: 0.9,
-    title: 'AI in your operations: process automation, AI integrations, agent audits · Prema Vision',
+    title: 'AI process automation and agent audits · Prema Vision',
     description:
-      'Map a process, let AI take the steps that repeat, connect it to your CRM, inbox and helpdesk, and audit and observe the agents you already run. Fixed price from $2,400.'
+      'Map a process, let AI take the steps that repeat, connect it to your CRM, inbox and helpdesk, and audit the agents you already run. Fixed price from $2,400.'
   },
   {
     path: '/engineering/',
@@ -84,7 +84,7 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.8,
     title: 'Engineering leadership and infrastructure · Prema Vision',
     description:
-      'Architecture and code audits, technical and AI due diligence before you buy or partner, a technical partner for founders, taking a product back from an agency, and infrastructure.'
+      'Architecture and code audits, technical and AI due diligence, a technical partner for founders, taking a product back from an agency, and infrastructure.'
   },
   {
     path: '/retainers/',
@@ -92,23 +92,23 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.9,
     title: 'Retainers: AI oversight and care after launch · Prema Vision',
     description:
-      'From day one, not only after launch: we monitor your AI and systems, alert you, and send weekly and monthly reports. AI oversight from $900 a month, add-ons and care plans.'
+      'From day one: we monitor your AI and systems, alert you, and send weekly and monthly reports. AI oversight from $900 a month, add-ons and care plans.'
   },
   {
     path: '/ai-at-work/',
     kind: 'main',
     priority: 0.8,
-    title: 'Claude at work: a 4-week cohort, setup and support · Prema Vision',
+    title: 'Claude at work: a 4-week cohort and setup · Prema Vision',
     description:
-      'Learn to set up Claude for your own work in a 4-week cohort, or have us set it up for one task: projects, skills and connectors in your account. Founding prices: from $100 an hour, cohort $390.'
+      'Set up Claude for your own work in a 4-week cohort, or have us set it up for one task in your account. Founding prices: from $100 an hour, cohort $390.'
   },
   {
     path: '/services/',
     kind: 'main',
     priority: 0.9,
-    title: 'Services: mobile AI, AI interviews, AI operations, engineering · Prema Vision',
+    title: 'Services: mobile AI, interviews, operations · Prema Vision',
     description:
-      'Four ways in: mobile apps with AI under the hood, AI interviews and expert systems, AI in your operations, and engineering leadership and infrastructure. Fixed price, taken to production.'
+      'Four ways in: mobile apps with AI under the hood, AI interviews, AI in your operations, and engineering leadership. Fixed price, taken to production.'
   },
   {
     path: '/work/',
@@ -116,7 +116,7 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.8,
     title: 'Work and proof: Routine Run and Structed · Prema Vision',
     description:
-      'What Prema Vision sells was built first in our own products: Routine Run, a process execution platform that starts on iPhone and Apple Watch, with 60+ App Intents, and the Structed AI interview.'
+      'What Prema Vision sells was built first in our own products: Routine Run on iPhone and Apple Watch, with 60+ App Intents, and the Structed AI interview.'
   },
   {
     path: '/about/',
@@ -124,7 +124,7 @@ export const MAIN_ROUTES: RouteMeta[] = [
     priority: 0.6,
     title: 'About Prema Vision · Denys Korolkov and Victoria Von',
     description:
-      'Prema Vision LLC, Palm Coast, Florida. One accountable lead engineer, AI agents for the routine work, business development and design by Victoria Von. Fixed price, taken to production.'
+      'Prema Vision LLC, Palm Coast, Florida. One accountable lead engineer, AI agents for the routine work, business development and design by Victoria Von.'
   },
   {
     path: '/notes/',
@@ -138,7 +138,7 @@ export const MAIN_ROUTES: RouteMeta[] = [
     path: '/how-we-work/',
     kind: 'main',
     priority: 0.6,
-    title: 'How we work together: proposal, contract, payment · Prema Vision',
+    title: 'How we work: proposal, contract, payment · Prema Vision',
     description:
       'From the first call to a signed handover: a written proposal in two business days, a fixed price, 50% to start, weekly builds, and you own everything once paid.'
   },
@@ -166,23 +166,23 @@ export const LOCAL_ROUTES: RouteMeta[] = [
     priority: 0.6,
     title: 'For local businesses around Palm Coast · Prema Vision',
     description:
-      "Your business on your customers' phones: App Clips at your door, websites built for the phone and missed-call text-back for businesses in Flagler, Volusia and St. Johns counties. Launch prices, a local person to call."
+      "App Clips at your door, phone-first websites and missed-call text-back for businesses in Flagler, Volusia and St. Johns counties. A local person to call."
   },
   {
     path: '/local/app-clips/',
     kind: 'local',
     priority: 0.6,
-    title: 'App Clips for local businesses: steps on a visitor\'s phone · Palm Coast, FL',
+    title: 'App Clips for local businesses · Palm Coast, FL',
     description:
-      'A QR code or NFC tag at your door opens the steps on a visitor\'s iPhone, with nothing to install. Free setup for local businesses that order any service, and a free 90-day pilot.'
+      'A QR code or NFC tag at your door opens the steps on a visitor\'s iPhone, nothing to install. Free setup with any service, and a free 90-day pilot.'
   },
   {
     path: '/local/apps/',
     kind: 'local',
     priority: 0.6,
-    title: 'Apps for your regulars: a Wallet loyalty card or your own iPhone app · Palm Coast, FL',
+    title: 'Wallet loyalty cards and iPhone apps · Palm Coast, FL',
     description:
-      'A loyalty card in Apple Wallet from $1,500, or an iPhone app for booking and reordering from $7,500, for businesses in Flagler, Volusia and St. Johns counties. Launch prices, discount included.'
+      'A loyalty card in Apple Wallet from $1,500, or an iPhone app for booking and reordering from $7,500, for businesses in Flagler, Volusia and St. Johns.'
   },
   {
     path: '/local/check/',
@@ -204,7 +204,7 @@ export const LOCAL_ROUTES: RouteMeta[] = [
     path: '/local/automation/',
     kind: 'local',
     priority: 0.5,
-    title: 'Missed-call answering and text-back for contractors · Palm Coast, FL',
+    title: 'Missed-call text-back for contractors · Palm Coast, FL',
     description:
       'Software that answers when you cannot, texts the caller back in seconds and puts the job in your calendar. Setup $997, month to month.'
   }

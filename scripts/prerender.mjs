@@ -258,7 +258,7 @@ const PRELOAD = { '/': '/img/hero-blueprint', '/ai-operations/': '/img/ops-pipel
 const noteRoutes = visibleNotes.map((n) => ({
   path: `/notes/${n.slug}/`,
   kind: 'note',
-  title: `${n.title} · Prema Vision`,
+  title: `${n.seoTitle ?? n.title} · Prema Vision`,
   description: n.description,
   priority: 0.6,
   note: n,

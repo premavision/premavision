@@ -11,6 +11,8 @@
 export interface Note {
   slug: string;
   title: string;
+  /** a shorter title for the browser tab and search results; the page keeps `title` */
+  seoTitle?: string;
   description: string;
   date: string; // ISO, publication date (for drafts: date written)
   status: 'draft' | 'published';
@@ -26,6 +28,7 @@ export const NOTES: Note[] = [
     slug: 'apple-on-device-model',
     cover: 'note-apple-on-device-model',
     title: "Apple put a language model in every new iPhone. Here's what it's good for",
+    seoTitle: "Apple's on-device model: what it's good for",
     description:
       "What Apple's on-device model did well in Routine Run, where it failed quietly, and the test that keeps a prompt and its parser from drifting apart.",
     date: '2026-10-17',
@@ -65,6 +68,7 @@ What would your app do differently if every request to a model cost nothing?`
     slug: 'mcp-without-the-keys',
     cover: 'note-mcp-without-the-keys',
     title: 'Let AI assistants into your product without handing them the keys',
+    seoTitle: 'MCP: let AI into your product, keep the keys',
     description:
       "How Routine Run's MCP connector lets Claude read runs and act, while every change a model writes waits for a person to approve it on the phone.",
     date: '2026-10-17',
@@ -107,8 +111,9 @@ What's the first action in your product you'd let an assistant take without aski
     slug: 'ai-interview-dropped-facts',
     cover: 'note-ai-interview-dropped-facts',
     title: 'Our AI interview was losing facts clients gave it. 18 of 19 came back',
+    seoTitle: 'AI interview lost facts. 18 of 19 came back',
     description:
-      'Three fixes from the Structed AI interview: a safety net that matched the wrong thing, a question asked until the turn limit, and a trace lookup that made replies take a minute.',
+      'Three fixes from the Structed AI interview: a safety net that matched the wrong thing, a question asked to the turn limit, and a minute-long trace lookup.',
     date: '2026-10-17',
     status: 'published',
     topic: 'AI interviews',
@@ -145,6 +150,7 @@ What's failing quietly around the model in your system?`
     slug: 'the-translation-tax',
     cover: 'note-the-translation-tax',
     title: 'The translation tax: when half the work is understanding what the client meant',
+    seoTitle: 'The translation tax: understanding the client',
     description:
       "Marina Shmayger found her £60 hourly rate was really £20. The missing hours went to translating what clients meant. That's the problem an AI interview takes on.",
     date: '2026-10-17',
@@ -179,6 +185,7 @@ How much of your week goes to working out what a client actually meant?`
     slug: 'before-you-automate',
     cover: 'note-before-you-automate',
     title: "Writing it down doesn't mean it has left your head",
+    seoTitle: 'Before you automate a process, run it',
     description:
       'Why most processes fail at automation: they were written down but never run. Do it, understand it, refine it, and only then automate the steps that earned it.',
     date: '2026-10-17',
@@ -214,6 +221,7 @@ Which process in your business has been written down, but never actually run fro
     slug: 'watch-it-back',
     cover: 'note-watch-it-back',
     title: 'Record it, watch it back, rebuild: the loop behind a pitch and an AI agent',
+    seoTitle: 'Record, watch back, rebuild an AI agent',
     description:
       'At the Grishin Robotics accelerator, founders pitched, got recorded and watched themselves back every week. The same loop is how you improve an AI agent.',
     date: '2026-10-17',
