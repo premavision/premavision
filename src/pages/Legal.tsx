@@ -7,7 +7,7 @@ import { PageHero } from './shared';
  * us through Google Apps Script). Denys reviews before publishing; this is not
  * legal advice and a lawyer may want to tighten the terms. */
 
-const UPDATED = '17 October 2026';
+const UPDATED = '20 December 2026';
 
 const Doc = ({ children }: { children: React.ReactNode }) => (
   <Container className="max-w-[42rem] pb-20">
@@ -43,18 +43,28 @@ export function Privacy() {
             <strong>Server logs:</strong> the site is hosted on GitHub Pages, which keeps standard request logs, including
             IP addresses, for security.
           </li>
+          <li>
+            <strong>A blessing request on /richard/:</strong> your name, email, who the blessing is for, the occasion,
+            what you asked Richard to say, the date you need it and whether a short clip may be published. It is stored
+            in our own Cloudflare D1 database so a request is never lost, and emailed to us and back to you through
+            Brevo. The page never asks for payment details and has nowhere to put them. We also keep a one-way hash of
+            your IP address for an hour, only to stop one machine from sending a hundred requests.
+          </li>
         </ul>
         <p>
           The site sets no cookies and has no accounts. To count visits we use Cloudflare Web Analytics, which works
           without cookies and without identifying you: it sees which page was opened, from which site you came, and your
-          browser and country, never who you are.
+          browser and country, never who you are. On /richard/ we also count which of the four buttons was tapped, and
+          whether the visit came from Instagram or Facebook. That count holds the name of the button and nothing about
+          you.
         </p>
         <h2>How we use it</h2>
         <p>Only to reply to you, prepare a proposal, and do the work you hire us for. We never sell it or use it for ads.</p>
         <h2>Who else sees it</h2>
         <p>
           Our service providers, only as needed to run the site and our email: Google (Workspace and Apps Script), GitHub
-          (hosting) and Cloudflare (visit counts). During a project we work inside your accounts and under your rules.
+          (hosting), Cloudflare (visit counts, and the database and code behind the /richard/ form) and Brevo (the two
+          emails that form sends). During a project we work inside your accounts and under your rules.
         </p>
         <h2>How long we keep it</h2>
         <p>
