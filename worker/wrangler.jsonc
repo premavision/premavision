@@ -1,0 +1,36 @@
+{
+  // The form and click counter behind premavision.net/richard/. The site itself is static
+  // files on GitHub Pages, which cannot run code, so anything that stores a request or sends
+  // an email lives here instead. Deployed separately from the site: `npx wrangler deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "premavision-forms",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "api.premavision.net", "custom_domain": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "premavision-forms",
+      "database_id": "cb4c8f1a-aa97-4227-be45-5b504825e68b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Browsers allowed to post here. Anything else gets no CORS headers and no answer.
+    "ALLOWED_ORIGINS": "https://premavision.net,https://www.premavision.net",
+    "MAIL_FROM": "richard@premavision.net",
+    "MAIL_FROM_NAME": "Richard the Yorkie",
+    // Where a blessing request lands. Comma separated.
+    "REQUEST_TO": "victoria@premavision.net",
+    "REPLY_TO": "victoria@premavision.net",
+    "PAGE_URL": "https://premavision.net/richard/"
+  },
+  // Secrets, set with `npx wrangler secret put <NAME>`:
+  //   BREVO_API_KEY     sends the two emails. Without it they are only logged, and the
+  //                     request is still stored, so nothing is lost while it is missing.
+  //   TURNSTILE_SECRET  optional. Set it and the Worker starts requiring a Turnstile token;
+  //                     leave it unset and the honeypot and the timing check carry the page.
+  //   STATS_TOKEN       optional. Guards GET /stats.
+  "observability": { "enabled": true }
+}

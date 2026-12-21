@@ -133,6 +133,29 @@ const crumbs = (list) => ({
 });
 
 function graphFor(route) {
+  /* The link page gets its own small graph: the dog, the page about him, and who to write to.
+   * The consulting firm's offer catalogue has nothing to do with it. */
+  if (route.kind === 'richard') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        ORG,
+        WEBSITE,
+        VICTORIA,
+        { '@type': 'Thing', '@id': `${ORIGIN}/richard/#richard`, name: 'Richard the Yorkie', description: 'A Yorkshire Terrier in Palm Coast, Florida, with an AI-enhanced comedy persona. Blessings on request.', sameAs: ['https://www.instagram.com/korolrich1/'] },
+        {
+          '@type': 'ProfilePage',
+          '@id': `${ORIGIN}${route.path}#page`,
+          url: `${ORIGIN}${route.path}`,
+          name: route.title,
+          description: route.description,
+          isPartOf: { '@id': `${ORIGIN}/#website` },
+          mainEntity: { '@id': `${ORIGIN}/richard/#richard` },
+          publisher: { '@id': `${ORIGIN}/#org` }
+        }
+      ]
+    };
+  }
   const g = [ORG, WEBSITE, DENYS, VICTORIA];
   const page = { '@type': 'WebPage', '@id': `${ORIGIN}${route.path}#page`, url: `${ORIGIN}${route.path}`, name: route.title, description: route.description, isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#org` } };
   if (route.path === '/mobile/') g.push(service('/mobile/', 'Mobile apps with AI under the hood', MOBILE_PACKAGES), faq(MOBILE_FAQ), crumbs([['Home', '/'], ['Mobile + AI', '/mobile/']]));
@@ -179,20 +202,23 @@ function graphFor(route) {
 function head(route, { noindex = false } = {}) {
   const url = `${ORIGIN}${route.path}`;
   const type = route.note ? 'article' : 'website';
+  // A route may bring its own share image (/richard/ does); everything else shares the site's.
+  const image = route.image ? `${ORIGIN}${route.image}` : OG_IMAGE;
+  const imageAlt = route.imageAlt ?? 'Prema Vision: AI systems for companies, built and taken to production';
   return [
     `<meta property="og:type" content="${type}" />`,
     `<meta property="og:site_name" content="Prema Vision" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
     `<meta property="og:description" content="${esc(route.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Prema Vision: AI systems for companies, built and taken to production" />`,
+    `<meta property="og:image:alt" content="${esc(imageAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(route.title)}" />`,
     `<meta name="twitter:description" content="${esc(route.description)}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
     noindex ? `<meta name="robots" content="noindex" />` : `<meta name="robots" content="index, follow, max-image-preview:large" />`,
     route.note ? `<meta property="article:published_time" content="${route.note.date}" />` : '',
     ...modulePreloads(route.path),
@@ -237,7 +263,7 @@ function page(route, html, opts = {}) {
     .replace('<meta name="description" content="" />', `<meta name="description" content="${esc(route.description)}" />`)
     .replace('<link rel="canonical" href="https://premavision.net/" />', `<link rel="canonical" href="${ORIGIN}${route.path}" />`)
     .replace('<!--head-->', head(route, opts))
-    .replace('data-theme="dark"', `data-theme="${route.kind === 'local' ? 'local' : 'dark'}"`)
+    .replace('data-theme="dark"', `data-theme="${route.kind === 'local' || route.kind === 'richard' ? route.kind : 'dark'}"`)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
   if (analytics) out = out.replace('</body>', `  ${analytics}\n  </body>`);
   if (!out.includes(`<div id="root">${html.slice(0, 20)}`)) throw new Error(`root not filled for ${route.path}`);

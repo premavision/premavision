@@ -31,7 +31,15 @@ export const FORM = {
   guard: 'kp-guard-2026-08'
 };
 
-export type RouteKind = 'main' | 'local' | 'note' | 'redirect';
+/* The Cloudflare Worker in worker/, which is what /richard/ posts to. GitHub Pages cannot run
+ * code, and that page needs its request stored in D1 and two emails sent. On localhost it points
+ * at `wrangler dev` instead, so the whole path can be tried without mailing anyone. */
+export const RICHARD_API =
+  typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
+    ? 'http://127.0.0.1:8791'
+    : 'https://api.premavision.net';
+
+export type RouteKind = 'main' | 'local' | 'note' | 'redirect' | 'richard';
 
 export interface RouteMeta {
   path: string;
@@ -42,7 +50,9 @@ export interface RouteMeta {
   to?: string;
   /* shown in the sitemap with this priority */
   priority?: number;
+  /* a share image of this route's own, instead of the site's */
   image?: string;
+  imageAlt?: string;
 }
 
 export const MAIN_ROUTES: RouteMeta[] = [
@@ -156,6 +166,18 @@ export const MAIN_ROUTES: RouteMeta[] = [
     title: 'Start a project · Prema Vision',
     description:
       'Tell us which process lives in one head, or which AI feature your app is missing. Denys reads every message and replies within one business day.'
+  },
+  /* The link page in Richard's Instagram bio. Its own theme and its own share image, no site
+   * header or footer: somebody arriving from a phone gets four buttons and nothing else. */
+  {
+    path: '/richard/',
+    kind: 'richard',
+    priority: 0.4,
+    image: '/og/richard.jpg',
+    imageAlt: 'Richard the Yorkie in a red bow tie. Tiny boss. Big heart.',
+    title: 'Richard the Yorkie · Tiny boss. Big heart.',
+    description:
+      'Ask Richard for a blessing, work with him, or watch him. A real Yorkie in Palm Coast, Florida, with an AI-enhanced comedy persona.'
   }
 ];
 

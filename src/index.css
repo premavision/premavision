@@ -124,6 +124,30 @@ form h2,
 .local {
   background: #f5f7fb;
 }
+/* /richard/: warm and light, so the page under and around it is not the dark site.
+ * Set on the html element by prerender.mjs, and kept in sync on navigation by syncHead. */
+html[data-theme='richard'],
+html[data-theme='richard'] body {
+  background: #fffbf2;
+  color: #0a1640;
+  color-scheme: light;
+}
+html[data-theme='richard'] h1,
+html[data-theme='richard'] h2 {
+  font-family: 'Inter Tight', 'Manrope', -apple-system, system-ui, sans-serif;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+html[data-theme='richard'] h1 {
+  font-size: clamp(2rem, 7vw, 2.4rem) !important;
+}
+html[data-theme='richard'] h2 {
+  font-size: clamp(1.45rem, 5vw, 1.6rem) !important;
+}
+html[data-theme='richard'] :focus-visible {
+  outline-color: #0a1640;
+}
 .local-copy ul > li::marker {
   color: #00a8f0;
 }
