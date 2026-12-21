@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "premavision-forms",
-      "database_id": "PENDING",
+      "database_id": "cb4c8f1a-aa97-4227-be45-5b504825e68b",
       "migrations_dir": "migrations"
     }
   ],
