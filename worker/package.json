@@ -1,0 +1,19 @@
+{
+  "name": "premavision-forms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Form and click counter behind premavision.net/richard/",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8791",
+    "typecheck": "tsc --noEmit",
+    "migrate:local": "wrangler d1 migrations apply premavision-forms --local",
+    "migrate:remote": "wrangler d1 migrations apply premavision-forms --remote",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.40.0"
+  }
+}
