@@ -51,7 +51,8 @@ const load = {
   retainers: fresh(() => import('./pages/Retainers')),
   claude: fresh(() => import('./pages/ClaudeAtWork')),
   legal: fresh(() => import('./pages/Legal')),
-  local: fresh(() => import('./local/LocalPages'))
+  local: fresh(() => import('./local/LocalPages')),
+  richard: fresh(() => import('./pages/Richard'))
 };
 type Chunk = keyof typeof load;
 
@@ -68,6 +69,7 @@ const Engineering = lazy(load.engineering);
 const Services = lazy(load.services);
 const Retainers = lazy(load.retainers);
 const ClaudeAtWork = lazy(load.claude);
+const RichardPage = lazy(load.richard);
 const HowWeWork = lazy(() => load.legal().then((m) => ({ default: m.HowWeWork })));
 const Privacy = lazy(() => load.legal().then((m) => ({ default: m.Privacy })));
 const LocalCheck = lazy(() => load.local().then((m) => ({ default: m.LocalCheck })));
@@ -91,7 +93,8 @@ const CHUNK: Record<string, Chunk> = {
   '/retainers/': 'retainers',
   '/ai-at-work/': 'claude',
   '/how-we-work/': 'legal',
-  '/privacy/': 'legal'
+  '/privacy/': 'legal',
+  '/richard/': 'richard'
 };
 const chunkFor = (path: string): Chunk | undefined =>
   CHUNK[path] ?? (path.startsWith('/local/') ? 'local' : path.startsWith('/notes/') ? 'notes' : undefined);
@@ -110,7 +113,8 @@ export const PAGE_SOURCE: Record<Chunk, string> = {
   retainers: 'src/pages/Retainers.tsx',
   claude: 'src/pages/ClaudeAtWork.tsx',
   legal: 'src/pages/Legal.tsx',
-  local: 'src/local/LocalPages.tsx'
+  local: 'src/local/LocalPages.tsx',
+  richard: 'src/pages/Richard.tsx'
 };
 export const sourceFor = (path: string) => {
   const c = chunkFor(path);
@@ -142,6 +146,9 @@ function NotFound() {
 }
 
 export const isLocalPath = (path: string) => path.startsWith('/local/');
+/* The link page in Richard's Instagram bio carries no site header, footer or navigation:
+ * four buttons and a form, and nothing else to read or load. */
+export const isRichardPath = (path: string) => path === '/richard/';
 
 export function knownPath(path: string) {
   if (MAIN_ROUTES.some((r) => r.path === path) || LOCAL_ROUTES.some((r) => r.path === path)) return true;
@@ -212,7 +219,7 @@ function syncHead(path: string) {
   document.title = title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://premavision.net${path}`);
-  document.documentElement.dataset.theme = isLocalPath(path) ? 'local' : 'dark';
+  document.documentElement.dataset.theme = isLocalPath(path) ? 'local' : isRichardPath(path) ? 'richard' : 'dark';
 }
 
 export default function App({ initialPath }: { initialPath: string }) {
@@ -259,6 +266,16 @@ export default function App({ initialPath }: { initialPath: string }) {
       <RouterContext.Provider value={value}>
         <Suspense fallback={null}>
           <LocalPage path={path} />
+        </Suspense>
+      </RouterContext.Provider>
+    );
+  }
+
+  if (isRichardPath(path)) {
+    return (
+      <RouterContext.Provider value={value}>
+        <Suspense fallback={null}>
+          <RichardPage />
         </Suspense>
       </RouterContext.Provider>
     );
