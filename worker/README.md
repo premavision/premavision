@@ -59,8 +59,10 @@ npx wrangler secret put TURNSTILE_SECRET  # optional, turns Turnstile on
 
 `BREVO_API_KEY` is an API key from the Brevo account under `denys@premavision.net`. premavision.net
 is authenticated and verified there (14 Dec 2026), so mail from `richard@premavision.net` is DKIM
-signed for the domain, which is what DMARC passes on (SPF for the domain lists only Google). Brevo's free plan rewrites links and adds an open pixel to every mail; the
-two mails here are plain text with one address in the footer, so there is nothing for it to rewrite.
+signed for the domain, which is what DMARC passes on (SPF for the domain lists only Google). Brevo's free plan rewrites links, adds an
+open pixel and a List-Unsubscribe header. It also builds HTML from plain text without escaping it, so
+the Worker sends its own escaped HTML part. Never press Unsubscribe on these emails in Gmail: Brevo may
+then stop sending to that address.
 
 ## First deploy
 

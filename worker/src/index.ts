@@ -85,6 +85,17 @@ interface Mail {
   replyTo?: string;
 }
 
+/* Brevo builds an HTML part out of plain text without escaping it: "Name <a@b.c>" lost the
+ * address as an unknown tag, and markup typed into the form would have been live in the email.
+ * So the HTML part is ours. */
+const toHtml = (text: string) =>
+  `<html><body><p>${text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/\r?\n/g, '<br>')}</p></body></html>`;
+
 /* Brevo's transactional API. premavision.net is authenticated there, so mail from
  * richard@premavision.net is DKIM signed and passes DMARC. Without the key nothing is sent and
  * the lines are logged instead, which is how the Worker behaves before the first deploy. */
@@ -102,7 +113,8 @@ async function sendMail(env: Env, m: Mail): Promise<boolean> {
         to: [{ email: m.to }],
         ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}),
         subject: m.subject,
-        textContent: m.text
+        textContent: m.text,
+        htmlContent: toHtml(m.text)
       })
     });
     if (!res.ok) {
