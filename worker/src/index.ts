@@ -86,7 +86,7 @@ interface Mail {
 }
 
 /* Brevo's transactional API. premavision.net is authenticated there, so mail from
- * richard@premavision.net passes SPF, DKIM and DMARC. Without the key nothing is sent and
+ * richard@premavision.net is DKIM signed and passes DMARC. Without the key nothing is sent and
  * the lines are logged instead, which is how the Worker behaves before the first deploy. */
 async function sendMail(env: Env, m: Mail): Promise<boolean> {
   if (!env.BREVO_API_KEY) {
@@ -235,10 +235,10 @@ interface StoredRequest {
   referrer: string | null;
 }
 
-async function mailBoth(env: Env, r: StoredRequest) {
+async function mailBoth(env: Env, r: StoredRequest, sent = { owner: false, sender: false }) {
   const where = [r.utm.source, r.utm.medium, r.utm.campaign].filter(Boolean).join(' / ') || r.referrer || 'direct';
 
-  const toVictoria = await sendMail(env, {
+  const toVictoria = sent.owner || await sendMail(env, {
     to: env.REQUEST_TO,
     replyTo: r.email,
     subject: `Blessing request: ${r.recipient} (${r.occasion})`,
@@ -250,7 +250,7 @@ async function mailBoth(env: Env, r: StoredRequest) {
       `Publishing: ${MAY_PUBLISH_LABEL(r.mayPublish)}`,
       `Came from: ${where}`,
       '',
-      'What Richard should say:',
+      'What matters about them, and what Richard should say:',
       r.wish,
       '',
       `Request ${r.id}, received ${r.createdAt}.`,
@@ -258,7 +258,7 @@ async function mailBoth(env: Env, r: StoredRequest) {
     ].join('\n')
   });
 
-  const toSender = await sendMail(env, {
+  const toSender = sent.sender || await sendMail(env, {
     to: r.email,
     replyTo: env.REPLY_TO,
     subject: 'Richard got your request',
@@ -272,7 +272,7 @@ async function mailBoth(env: Env, r: StoredRequest) {
       `Needed by: ${r.neededBy ?? 'no date given'}`,
       `Publishing: ${MAY_PUBLISH_LABEL(r.mayPublish)}`,
       '',
-      'What you asked him to say:',
+      'What you told him:',
       r.wish,
       '',
       'Nothing is owed and nothing was charged. If you need to change something, just reply to this email.',
@@ -282,9 +282,79 @@ async function mailBoth(env: Env, r: StoredRequest) {
     ].join('\n')
   });
 
-  if (toVictoria && toSender) {
-    await env.DB.prepare('UPDATE blessing_requests SET mailed_at = ? WHERE id = ?').bind(now(), r.id).run();
+  const at = now();
+  await env.DB.prepare(
+    `UPDATE blessing_requests SET
+       owner_mailed_at = COALESCE(owner_mailed_at, ?),
+       sender_mailed_at = COALESCE(sender_mailed_at, ?),
+       mailed_at = ?,
+       mail_attempts = mail_attempts + 1
+     WHERE id = ?`
+  )
+    .bind(toVictoria ? at : null, toSender ? at : null, toVictoria && toSender ? at : null, r.id)
+    .run();
+}
+
+/* ---- every ten minutes ------------------------------------------------ */
+
+/* About a day of retries: long enough to outlast Brevo's daily limit. */
+const MAX_ATTEMPTS = 150;
+
+interface UnmailedRow {
+  id: string;
+  created_at: string;
+  name: string;
+  email: string;
+  recipient: string;
+  occasion: string;
+  wish: string;
+  needed_by: string | null;
+  may_publish: number;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  referrer: string | null;
+  owner_mailed_at: string | null;
+  sender_mailed_at: string | null;
+}
+
+/* Send again whatever did not go out. Requests that arrived while the key was missing wait
+ * here too, and go out on the first run after it is set. */
+async function retryMail(env: Env) {
+  if (!env.BREVO_API_KEY) return;
+  // two minutes of grace, so this never races the first attempt
+  const before = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+  const { results } = await env.DB.prepare(
+    `SELECT * FROM blessing_requests
+      WHERE mailed_at IS NULL AND mail_attempts < ? AND created_at < ? ORDER BY created_at LIMIT 20`
+  )
+    .bind(MAX_ATTEMPTS, before)
+    .all<UnmailedRow>();
+  for (const r of results) {
+    await mailBoth(
+      env,
+      {
+        id: r.id,
+        createdAt: r.created_at,
+        name: r.name,
+        email: r.email,
+        recipient: r.recipient,
+        occasion: r.occasion,
+        wish: r.wish,
+        neededBy: r.needed_by,
+        mayPublish: r.may_publish,
+        utm: { source: r.utm_source, medium: r.utm_medium, campaign: r.utm_campaign },
+        referrer: r.referrer
+      },
+      { owner: Boolean(r.owner_mailed_at), sender: Boolean(r.sender_mailed_at) }
+    );
   }
+}
+
+/* The address hash is only for the hourly limit, and /privacy/ says it is kept about an hour. */
+async function forgetAddresses(env: Env) {
+  const since = new Date(Date.now() - HOUR).toISOString();
+  await env.DB.prepare("UPDATE blessing_requests SET ip_hash = '' WHERE ip_hash <> '' AND created_at < ?").bind(since).run();
 }
 
 /* ---- click counter ---------------------------------------------------- */
@@ -367,5 +437,10 @@ export default {
     if (request.method === 'GET' && url.pathname === '/health') return json({ ok: true, mail: Boolean(env.BREVO_API_KEY) });
 
     return new Response('Not found', { status: 404 });
+  },
+
+  async scheduled(_event: ScheduledController, env: Env): Promise<void> {
+    await forgetAddresses(env);
+    await retryMail(env);
   }
 } satisfies ExportedHandler<Env>;
