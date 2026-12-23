@@ -16,6 +16,8 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Sends again any email that failed, and forgets address hashes older than an hour.
+  "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
     // Browsers allowed to post here. Anything else gets no CORS headers and no answer.
     "ALLOWED_ORIGINS": "https://premavision.net,https://www.premavision.net",

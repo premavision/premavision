@@ -68,10 +68,10 @@ The links to put in the two profiles, so the sources can be told apart in the Wo
 | Instagram bio | `https://premavision.net/richard/?utm_source=instagram&utm_medium=bio&utm_campaign=richard` |
 | Facebook | `https://premavision.net/richard/?utm_source=facebook&utm_medium=profile&utm_campaign=richard` |
 
-Three placeholders sit at the top of `src/pages/Richard.tsx`, each a single value:
+Three values sit at the top of `src/pages/Richard.tsx`:
 
 - `PHOTO`: set to `'/img/richard'` once `public/img/richard.webp` and `richard-960.webp` are in place (the frame with the red bow tie). Until then the hero draws a paw and the words "photo coming".
 - `FACEBOOK`: Victoria Von's profile. Until it is set, the "Richard's cozy corner" button renders disabled and says the link is coming.
-- `AUDIENCE`: followers, reach and engagement. Dashes until there are real numbers, with a line offering them on request.
+- `AUDIENCE`: rounded follower counts from Victoria (22 Dec 2026). Reach and engagement are offered on request until the media kit figures arrive.
 
 `og/richard-source.html` carries the same photo placeholder; swap it there too and re-render the share image.

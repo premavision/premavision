@@ -7,7 +7,7 @@ import { PageHero } from './shared';
  * us through Google Apps Script). Denys reviews before publishing; this is not
  * legal advice and a lawyer may want to tighten the terms. */
 
-const UPDATED = '20 December 2026';
+const UPDATED = '23 December 2026';
 
 const Doc = ({ children }: { children: React.ReactNode }) => (
   <Container className="max-w-[42rem] pb-20">
@@ -48,15 +48,15 @@ export function Privacy() {
             what you asked Richard to say, the date you need it and whether a short clip may be published. It is stored
             in our own Cloudflare D1 database so a request is never lost, and emailed to us and back to you through
             Brevo. The page never asks for payment details and has nowhere to put them. We also keep a one-way hash of
-            your IP address for an hour, only to stop one machine from sending a hundred requests.
+            your IP address for about an hour, only to stop one machine from sending a hundred requests.
           </li>
         </ul>
         <p>
           The site sets no cookies and has no accounts. To count visits we use Cloudflare Web Analytics, which works
           without cookies and without identifying you: it sees which page was opened, from which site you came, and your
           browser and country, never who you are. On /richard/ we also count which of the four buttons was tapped, and
-          whether the visit came from Instagram or Facebook. That count holds the name of the button and nothing about
-          you.
+          where the visit came from. That count holds the button, the link or site that brought you and your country,
+          and nothing that says who you are.
         </p>
         <h2>How we use it</h2>
         <p>Only to reply to you, prepare a proposal, and do the work you hire us for. We never sell it or use it for ads.</p>

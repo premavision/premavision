@@ -28,7 +28,11 @@ has no field to put one in.
 
 The request is written to D1 first and emailed second, so a refused mailbox or a missing API key
 never loses a request. `mailed_at` is set only when both emails are away; rows with
-`mailed_at IS NULL` are the ones to chase (and `/stats` counts them as `unmailed`).
+`mailed_at IS NULL` are still waiting (and `/stats` counts them as `unmailed`).
+
+A cron runs every ten minutes. It sends again whichever of the two emails did not go out, up to 150
+times (about a day), and never repeats one that did. Requests that arrive before `BREVO_API_KEY` is
+set go out on the first run after it is. The same cron clears address hashes older than an hour.
 
 ## Spam
 
@@ -54,8 +58,8 @@ npx wrangler secret put TURNSTILE_SECRET  # optional, turns Turnstile on
 ```
 
 `BREVO_API_KEY` is an API key from the Brevo account under `denys@premavision.net`. premavision.net
-is authenticated and verified there (14 Dec 2026), so mail from `richard@premavision.net` passes
-SPF, DKIM and DMARC. Brevo's free plan rewrites links and adds an open pixel to every mail; the
+is authenticated and verified there (14 Dec 2026), so mail from `richard@premavision.net` is DKIM
+signed for the domain, which is what DMARC passes on (SPF for the domain lists only Google). Brevo's free plan rewrites links and adds an open pixel to every mail; the
 two mails here are plain text with one address in the footer, so there is nothing for it to rewrite.
 
 ## First deploy
