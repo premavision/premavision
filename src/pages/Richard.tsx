@@ -31,13 +31,12 @@ const FACEBOOK: string | null = null;
 
 const INSTAGRAM = 'https://www.instagram.com/korolrich1/';
 
-/* Audience numbers for the brand section. Left as dashes until there are real ones:
- * a made-up follower count is the one thing a brand page cannot recover from. */
-const AUDIENCE: { followers: string | null; reach: string | null; engagement: string | null } = {
-  followers: null,
-  reach: null,
-  engagement: null
-};
+/* Follower counts from Victoria, 22 December 2026, rounded. Reach and engagement are not here:
+ * they go out on request until she sends the figures from the media kit. */
+const AUDIENCE = [
+  { value: '2.3K', label: 'Followers on Instagram' },
+  { value: '10K', label: 'Followers on Facebook' }
+];
 
 const RATES = [
   { price: '$350', name: 'One post', body: 'Richard with your product, shot and written for his audience. One round of changes.' },
@@ -287,7 +286,7 @@ function BlessingForm({ utm }: { utm: React.MutableRefObject<Utm> }) {
       </div>
       <div>
         <label htmlFor="rb-wish" className={label}>
-          What should Richard say?
+          What matters about them, and what should Richard say?
         </label>
         <p id="rb-wish-help" className="mt-1 text-[13px] leading-5 text-slate-600">
           In your own words. One detail only you two would know is worth more than a paragraph of nice ones.
@@ -346,10 +345,10 @@ function BlessingForm({ utm }: { utm: React.MutableRefObject<Utm> }) {
 
 /* ------------------------------------------------------------------ */
 
-function Stat({ value, label }: { value: string | null; label: string }) {
+function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="rounded-xl bg-[#FFF8EA] px-4 py-3">
-      <div className="text-2xl font-bold leading-none text-[#0A1640]">{value ?? '—'}</div>
+      <div className="text-2xl font-bold leading-none text-[#0A1640]">{value}</div>
       <div className="mt-1.5 text-[13px] leading-snug text-slate-600">{label}</div>
     </div>
   );
@@ -419,18 +418,19 @@ export default function Richard() {
           <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-500">For brands</p>
           <h2 className="mt-2 text-[1.6rem] font-bold leading-tight text-[#0A1640]">Richard works with people he likes</h2>
           <p className="mt-2 text-[16px] leading-7 text-slate-700">
-            Pets, food, small local businesses and anything a small dog can honestly stand next to. He does not pretend to
-            like something he has never sniffed.
+            Pet comfort and care, home and cozy living, small local businesses and anything a small dog can honestly stand
+            next to. He does not pretend to like something he has never sniffed. We do not advertise ingestible pet
+            products: no food, treats, supplements or vitamins.
           </p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <Stat value={AUDIENCE.followers} label="Followers on Instagram" />
-            <Stat value={AUDIENCE.reach} label="Reach in the last 30 days" />
-            <Stat value={AUDIENCE.engagement} label="Engagement rate" />
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            {AUDIENCE.map((a) => (
+              <Stat key={a.label} value={a.value} label={a.label} />
+            ))}
           </div>
-          {!AUDIENCE.followers && (
-            <p className="mt-2 text-[13px] leading-5 text-slate-500">Current numbers on request, straight from the account.</p>
-          )}
+          <p className="mt-2 text-[13px] leading-5 text-slate-600">
+            Current reach and engagement on request, straight from the account.
+          </p>
 
           <ul className="mt-6 space-y-3">
             {RATES.map((r) => (
