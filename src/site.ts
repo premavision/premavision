@@ -229,6 +229,14 @@ export const LOCAL_ROUTES: RouteMeta[] = [
     title: 'Missed-call text-back for contractors · Palm Coast, FL',
     description:
       'Software that answers when you cannot, texts the caller back in seconds and puts the job in your calendar. Setup $997, month to month.'
+  },
+  {
+    path: '/local/home-help/',
+    kind: 'local',
+    priority: 0.6,
+    title: 'In-home tech help in Palm Coast, FL · Prema Vision',
+    description:
+      'Help at your home with phones, computers, Wi-Fi, printers and TVs in Palm Coast, Flagler Beach, Bunnell and Ormond Beach. $85 for the first hour.'
   }
 ];
 

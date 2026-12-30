@@ -52,6 +52,7 @@ const load = {
   claude: fresh(() => import('./pages/ClaudeAtWork')),
   legal: fresh(() => import('./pages/Legal')),
   local: fresh(() => import('./local/LocalPages')),
+  homeHelp: fresh(() => import('./local/HomeHelp')),
   richard: fresh(() => import('./pages/Richard'))
 };
 type Chunk = keyof typeof load;
@@ -72,6 +73,7 @@ const ClaudeAtWork = lazy(load.claude);
 const RichardPage = lazy(load.richard);
 const HowWeWork = lazy(() => load.legal().then((m) => ({ default: m.HowWeWork })));
 const Privacy = lazy(() => load.legal().then((m) => ({ default: m.Privacy })));
+const LocalHomeHelp = lazy(() => load.homeHelp().then((m) => ({ default: m.LocalHomeHelp })));
 const LocalCheck = lazy(() => load.local().then((m) => ({ default: m.LocalCheck })));
 const LocalWebsites = lazy(() => load.local().then((m) => ({ default: m.LocalWebsites })));
 const LocalAutomation = lazy(() => load.local().then((m) => ({ default: m.LocalAutomation })));
@@ -94,7 +96,8 @@ const CHUNK: Record<string, Chunk> = {
   '/ai-at-work/': 'claude',
   '/how-we-work/': 'legal',
   '/privacy/': 'legal',
-  '/richard/': 'richard'
+  '/richard/': 'richard',
+  '/local/home-help/': 'homeHelp'
 };
 const chunkFor = (path: string): Chunk | undefined =>
   CHUNK[path] ?? (path.startsWith('/local/') ? 'local' : path.startsWith('/notes/') ? 'notes' : undefined);
@@ -114,6 +117,7 @@ export const PAGE_SOURCE: Record<Chunk, string> = {
   claude: 'src/pages/ClaudeAtWork.tsx',
   legal: 'src/pages/Legal.tsx',
   local: 'src/local/LocalPages.tsx',
+  homeHelp: 'src/local/HomeHelp.tsx',
   richard: 'src/pages/Richard.tsx'
 };
 export const sourceFor = (path: string) => {
@@ -194,6 +198,8 @@ function Page({ path }: { path: string }) {
 
 function LocalPage({ path }: { path: string }) {
   switch (path) {
+    case '/local/home-help/':
+      return <LocalHomeHelp />;
     case '/local/check/':
       return <LocalCheck />;
     case '/local/websites/':

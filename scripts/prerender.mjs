@@ -180,7 +180,18 @@ function graphFor(route) {
       articleSection: n.topic
     }, crumbs([['Home', '/'], ['Notes', '/notes/'], [n.title, route.path]]));
   }
-  if (route.kind === 'local') {
+  if (route.path === '/local/home-help/') {
+    // Help at a person's home, not the offer for businesses the other local pages describe.
+    g.push({
+      '@type': 'Service',
+      '@id': `${ORIGIN}${route.path}#service`,
+      name: 'In-home tech help',
+      serviceType: 'Computer support and services',
+      provider: { '@id': `${ORIGIN}/#org` },
+      areaServed: ['Palm Coast, FL', 'Flagler Beach, FL', 'Bunnell, FL', 'Ormond Beach, FL'],
+      url: `${ORIGIN}${route.path}`
+    });
+  } else if (route.kind === 'local') {
     g.push({
       '@type': 'ProfessionalService',
       '@id': `${ORIGIN}/local/#local`,
