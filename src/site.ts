@@ -236,7 +236,7 @@ export const LOCAL_ROUTES: RouteMeta[] = [
     priority: 0.6,
     title: 'In-home tech help in Palm Coast, FL · Prema Vision',
     description:
-      'Help at your home with phones, computers, Wi-Fi, printers and TVs in Palm Coast, Flagler Beach, Bunnell and Ormond Beach. $85 for the first hour.'
+      'Help at your home with phones, computers, Wi-Fi, printers and TVs in Palm Coast, Flagler Beach, Bunnell and Ormond Beach. $60 for the first hour.'
   }
 ];
 
