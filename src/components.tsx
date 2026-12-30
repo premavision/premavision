@@ -540,6 +540,9 @@ export function Footer() {
             <Link to="/local/" className="block py-2 text-slate-400 hover:text-white md:py-0">
               For local businesses around Palm Coast
             </Link>
+            <Link to="/local/home-help/" className="block py-2 text-slate-400 hover:text-white md:py-0">
+              In-home tech help in Palm Coast
+            </Link>
             <a href={SITE.routineRun} className="block py-2 text-slate-400 hover:text-white md:py-0">
               Routine Run
             </a>
