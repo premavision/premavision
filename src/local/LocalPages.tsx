@@ -440,6 +440,13 @@ export function LocalIndex() {
               </li>
             ))}
           </ul>
+          <p className="mt-10 text-lg text-slate-800">
+            Need help at home rather than for a business?{' '}
+            <Link to="/local/home-help/" className="font-semibold underline underline-offset-4 hover:text-[#0B6FA4]">
+              In-home tech help in Palm Coast
+            </Link>
+            : computers, phones, Wi-Fi, printers and smart home devices, $60 for the first hour.
+          </p>
         </div>
       </section>
       <FormSection source="local index" heading="Not sure which one you need?" blurb="Send me your website address, or the name of your business, and I'll tell you honestly." />

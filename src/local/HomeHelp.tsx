@@ -12,7 +12,7 @@ import { FORM, SITE } from '../site';
  * claimed, and what is not done is said out loud. */
 
 const NAVY = '#0A1640';
-const FIRST_HOUR = '$85';
+const FIRST_HOUR = '$60';
 const QUARTER = '$20';
 const SMS = SITE.phoneHref.replace('tel:', 'sms:');
 
@@ -21,6 +21,7 @@ const SERVICES = [
   ['Computers', 'Set up a new Mac or PC, connect your email, clear out what slows it down, bring your files over from the old one.'],
   ['Wi-Fi and printers', 'Find out why the Wi-Fi drops, connect the printer, get every device in the house online.'],
   ['TV and streaming', 'Connect a smart TV or streaming stick, sign in to the services you pay for, get down to one remote where the TV allows it.'],
+  ['Smart home', 'Set up smart lights, plugs, speakers, thermostats and cameras, and show you how to use them.'],
   ['Scam and pop-up checkup', 'Go through a phone or computer after a strange call, a pop-up or an app you did not install, and turn on the protection it already has.'],
   ['Small offices', 'The same help for a small office: computers, printers, Wi-Fi and email.']
 ];
